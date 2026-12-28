@@ -1,0 +1,11 @@
+# 업로드용으로 만들어지는 폴더
+dist/
+# 운영체제와 편집기가 만드는 파일
+.DS_Store
+__pycache__/
+# 비밀 값과 개인별 설정은 올리지 않는다
+.env
+.env.*
+.claude/settings.local.json
+# 상담 신청에서 받은 고객 정보는 저장소에 두지 않는다
+leads/

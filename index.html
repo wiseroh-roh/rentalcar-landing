@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>법인·사업자·개인 장기렌트·리스 견적 상담</title>
+  <meta name="description" content="법인, 개인사업자, 개인의 신차·중고차 장기렌트와 리스 견적을 상담해 드립니다.">
+  <!-- 시안 단계: 검색 노출을 막는다. 실제 공개할 때 이 줄을 지운다. -->
+  <meta name="robots" content="noindex">
+  <link rel="preload" as="image" href="images/cuts/grandeur.webp">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- class="tbd"는 실제 정보로 바꿔야 하는 자리 -->
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#main"><span class="tbd">업체명</span> 장기렌트</a>
+      <nav aria-label="주요 메뉴">
+        <a href="#benefits">혜택</a>
+        <a href="#cars">차종</a>
+        <a href="#business">법인 안내</a>
+        <a href="#process">이용 절차</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 문장을 채우면 견적 조건이 된다 (값은 script.js의 state 하나로 관리) -->
+    <section class="hero wrap" id="quote" aria-labelledby="pageTitle">
+      <h1 class="sr" id="pageTitle">장기렌트·리스 견적 상담</h1>
+      <p class="say">
+        <span id="subject">저희는</span>
+        <span class="pill"><span data-show="type"></span><select data-pick="type" aria-label="이용 명의"></select></span>이고
+        <br class="m">
+        <button class="pill" id="openCars" type="button" aria-haspopup="dialog"><span class="sr">차량 바꾸기: </span><span data-show="car"></span></button>
+        <span class="pill"><span data-show="condition"></span><select data-pick="condition" aria-label="신차 또는 중고차"></select></span>
+        <span class="nowrap" id="countPart"><span class="pill"><span data-show="count"></span><select data-pick="count" aria-label="필요 대수"></select></span>,</span>
+        <span class="pill"><span data-show="months"></span><select data-pick="months" aria-label="계약 기간"></select></span>
+        <span class="nowrap"><span class="pill"><span data-show="method"></span><select data-pick="method" aria-label="렌트 또는 리스"></select></span>로</span>
+        타고 싶어요
+      </p>
+      <div class="stage">
+        <div class="stage-car" id="stageCar"></div>
+        <div class="card" aria-live="polite">
+          <p>고른 차량</p>
+          <strong data-show="car"></strong>
+          <dl>
+            <div><dt id="priceLabel"></dt><dd id="carPrice"></dd></div>
+            <div><dt>이용 명의</dt><dd id="whoLine"></dd></div>
+            <div><dt>이용 방식</dt><dd id="methodLine"></dd></div>
+          </dl>
+          <button class="btn" type="button" data-open-apply>이 조건으로 견적 받기</button>
+        </div>
+      </div>
+      <p class="note">차량 가격은 매달 내는 금액이 아닙니다. 월 렌트료나 리스료는 계약 기간, 주행거리, 보증금에 따라 상담 후 안내합니다.</p>
+    </section>
+
+    <section class="section wrap" id="benefits">
+      <h2 id="benefitTitle"></h2>
+      <p class="sub" id="lead"></p>
+      <div class="bento">
+        <div class="tile dark">
+          <h3 id="billTitle"></h3>
+          <p id="billText"></p>
+          <ul class="bill" id="billList"></ul>
+        </div>
+        <div class="bento-rest" id="benefitList" aria-live="polite"></div>
+      </div>
+      <p class="note">비용 처리 가능 여부와 한도는 사업 형태와 운행 방식에 따라 다릅니다. 계약 전에 세무 전문가에게 확인하세요.</p>
+    </section>
+
+    <section class="section wrap" id="cars">
+      <h2>타고 싶은 차부터 골라 보세요</h2>
+      <p class="sub">차를 고르면 견적 조건에 바로 담깁니다. 신차 가격과 월 렌트·리스 예상 금액을 함께 비교해 보세요.</p>
+      <div class="collections" role="group" aria-label="상황별 추천" id="collectionList"></div>
+      <div class="finder">
+        <label class="search"><span>차량 이름으로 찾기</span><input id="carSearch" type="search" placeholder="예: 쏘렌토, GV80" autocomplete="off"></label>
+        <div class="budget" role="group" aria-labelledby="budgetTitle"><b id="budgetTitle">월 예산으로 찾기</b><div class="chips" id="budgetList"></div></div>
+        <div class="brands" role="group" aria-label="브랜드" id="brandList"></div>
+        <div class="kinds" role="group" aria-label="차종" id="kindList"></div>
+      </div>
+      <div class="result-line" id="carResult"><p class="count" id="carCount" role="status"></p><button id="carReset" type="button" hidden>조건 지우기</button></div>
+      <p class="terms" id="monthlyTerms"></p>
+      <ul class="car-list" id="carList"></ul>
+      <button class="more" id="carMore" type="button">차량 더 보기</button>
+      <p class="note" id="carSource"></p>
+      <p class="note">사진은 이해를 돕기 위한 것으로 국내 판매 사양과 다를 수 있습니다. <a href="photo-credits.html">사진 출처와 라이선스</a></p>
+      <p class="note">차량 가격은 제조사가 공개한 가격으로, 옵션·세제 혜택·보조금 적용 여부에 따라 실제와 다를 수 있습니다.</p>
+    </section>
+
+    <!-- 세금 기준 확인일 2026.12.28: 법인세법 시행령 제50조의2, 국세청 업무용승용차 Q&A. 법이 바뀌면 함께 고친다 -->
+    <section class="section wrap" id="business">
+      <h2>법인 차량, 계약 전에 확인하세요</h2>
+      <p class="sub">비용 처리 요건과 준비할 서류를 미리 알면 상담이 빨라집니다.</p>
+      <div class="biz">
+        <div class="tile">
+          <h3>승용차 비용 처리 기준</h3>
+          <dl class="rules">
+            <div><dt>업무전용 자동차보험</dt><dd>가입하지 않으면 그 차에 쓴 비용을 인정받지 못합니다.</dd></div>
+            <div><dt>법인 전용 번호판</dt><dd>취득가액 8,000만 원 이상이면 연두색 번호판을 달아야 비용을 인정받습니다. 렌트는 대여 기간이 1년 이상일 때 해당합니다.</dd></div>
+            <div><dt>운행기록부</dt><dd>1대당 연 1,500만 원까지는 없어도 됩니다. 넘는 금액은 기록을 써야 업무에 쓴 비율만큼 인정받습니다.</dd></div>
+            <div><dt>감가상각비 한도</dt><dd>리스료와 렌트료에 든 금액까지 포함해 1대당 연 800만 원입니다. 넘는 금액은 다음 해로 넘어갑니다.</dd></div>
+          </dl>
+          <p class="note">경차와 화물차 등은 이 기준에서 빠지고, 일부 법인은 한도가 더 낮습니다. 계약 전에 세무 전문가에게 확인하세요. <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=1647&amp;ctgId=CTG12028" target="_blank" rel="noopener">국세청 안내</a>, 2026.12.28 확인</p>
+        </div>
+        <div class="biz-side">
+          <div class="tile">
+            <h3>용도별로 나눠 고르세요</h3>
+            <div class="uses">
+              <button type="button" data-collection="exec">임원용 세단 보기</button>
+              <button type="button" data-collection="sales">영업·외근용 차 보기</button>
+              <button type="button" data-collection="work">현장·배송용 차 보기</button>
+            </div>
+          </div>
+          <div class="tile">
+            <h3>보통 준비하는 서류</h3>
+            <ul class="docs"><li>사업자등록증</li><li>법인등기부등본</li><li>법인인감증명서</li><li>최근 재무제표</li><li>주주명부</li></ul>
+            <p>금융사와 렌터카 회사에 따라 필요한 서류가 다릅니다.</p>
+          </div>
+          <button class="btn" id="corpApply" type="button">법인 조건으로 견적 받기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="reviews">
+      <h2>먼저 이용한 고객 이야기</h2>
+      <div class="reviews">
+        <figure><blockquote class="tbd">법인 고객의 실제 출고 후기</blockquote><figcaption>업종 · 차종 · 이용 대수</figcaption></figure>
+        <figure><blockquote class="tbd">개인사업자 고객의 실제 출고 후기</blockquote><figcaption>업종 · 차종 · 계약 기간</figcaption></figure>
+        <figure><blockquote class="tbd">개인 고객의 실제 출고 후기</blockquote><figcaption>차종 · 계약 기간</figcaption></figure>
+      </div>
+      <p class="partners"><b>제휴 렌터카·금융사</b> <span class="tbd">제휴사 로고</span></p>
+    </section>
+
+    <section class="section wrap" id="process">
+      <h2>상담부터 출고까지</h2>
+      <ol class="steps">
+        <li><b>상담 신청</b><p>원하는 조건과 연락처를 남깁니다.</p></li>
+        <li><b>견적 비교</b><p>차종과 기간에 맞는 조건을 안내받습니다.</p></li>
+        <li><b>심사와 계약</b><p>필요한 서류를 내고 계약 조건을 확정합니다.</p></li>
+        <li><b>차량 인수</b><p>협의한 장소에서 차량을 받습니다.</p></li>
+      </ol>
+    </section>
+
+    <section class="section wrap faq" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <div>
+        <details open><summary>장기렌트와 리스는 무엇이 다른가요?</summary><p>장기렌트는 렌터카 회사 명의의 차를 빌리는 방식이라 보험료와 자동차세가 보통 월 렌트료에 포함됩니다. 리스는 금융 상품이며, 운용리스는 보험을 이용자가 따로 가입하는 경우가 많습니다.</p></details>
+        <details><summary>초기 비용 없이 이용할 수 있나요?</summary><p>심사 결과와 차종에 따라 보증금이나 선납금 조건이 달라집니다. 상담할 때 원하는 초기 비용을 말씀해 주세요.</p></details>
+        <details><summary>계약 중간에 해지할 수 있나요?</summary><p>해지할 수 있지만 보통 남은 기간에 따라 위약금이 생깁니다. 계약 전에 위약금 계산 방식을 꼭 확인하세요.</p></details>
+        <details><summary>계약이 끝나면 차를 살 수 있나요?</summary><p>인수 조건이 있는 상품이라면 가능합니다. 반납, 연장, 인수 중 무엇을 원하는지 상담할 때 알려 주세요.</p></details>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap closing-in">
+        <div>
+          <h2>이제 연락처만<br>남겨 주세요</h2>
+          <p>고른 조건을 확인한 뒤 담당자가 연락드립니다.</p>
+        </div>
+        <div class="form-slot" data-title="무료 견적 상담"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><span class="tbd">상호</span> · 대표 <span class="tbd">대표자명</span> · 사업자등록번호 <span class="tbd">번호</span></p>
+      <p><span class="tbd">주소</span> · <span class="tbd">대표번호</span> · <a class="tbd" href="#main">개인정보처리방침</a></p>
+    </div>
+  </footer>
+
+  <!-- 첫 화면을 지나면 나타나는 견적 조건 막대 -->
+  <div class="bar off" id="bar">
+    <a class="bar-text" href="#main"><span class="sr">견적 조건 바꾸기: </span><span data-summary></span></a>
+    <button class="btn" type="button" data-open-apply>견적 받기</button>
+  </div>
+
+  <dialog class="sheet" id="applyDialog" aria-label="무료 견적 상담">
+    <button class="close" type="button" data-close aria-label="닫기">✕</button>
+    <div class="form-slot" data-title="연락처를 남기면 견적을 안내해 드려요"></div>
+  </dialog>
+
+  <dialog class="sheet wide" id="carDialog" aria-labelledby="carDialogTitle">
+    <button class="close" type="button" data-close aria-label="닫기">✕</button>
+    <h3 id="carDialogTitle">어떤 차를 타고 싶으세요?</h3>
+    <label class="search"><span class="sr">차량 이름이나 브랜드</span><input id="pickSearch" type="search" placeholder="차량 이름이나 브랜드" autocomplete="off"></label>
+    <button class="more" id="pickNone" type="button">아직 못 정했어요, 추천받을게요</button>
+    <p class="count" id="pickCount" role="status"></p>
+    <ul class="pick-list" id="pickList"></ul>
+  </dialog>
+
+  <template id="formTemplate">
+    <form novalidate>
+      <h3></h3>
+      <p class="summary"><span data-summary></span> <a href="#main" data-edit>조건 바꾸기</a></p>
+      <label class="field"><span data-name-label>담당자 이름</span>
+        <input name="name" autocomplete="name" maxlength="30" required>
+        <em role="alert"></em></label>
+      <label class="field"><span>연락처</span>
+        <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="숫자만 입력" required>
+        <em role="alert"></em></label>
+      <div class="agree">
+        <label><input type="checkbox" name="agree" required> <span>개인정보 수집·이용에 동의합니다 (필수)</span></label>
+        <details><summary>내용 보기</summary>
+          <p>목적: 장기렌트·리스 견적 상담<br>항목: 이용 명의, 이름, 연락처, 관심 차종, 신차·중고차 구분, 필요 대수, 계약 기간, 이용 방식<br>보유 기간: <span class="tbd">보유 기간</span><br>동의하지 않을 수 있으며, 이 경우 상담 신청이 제한됩니다.</p>
+        </details>
+        <em role="alert"></em>
+      </div>
+      <button class="btn" type="submit">무료 견적 받기</button>
+      <p class="result" role="status"></p>
+    </form>
+  </template>
+
+  <script src="cars-data.js"></script>
+  <script src="photos-data.js"></script>
+  <script src="monthly-prices.js"></script>
+  <script src="collections-data.js"></script>
+  <script src="catalog.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
